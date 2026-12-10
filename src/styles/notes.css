@@ -1,0 +1,83 @@
+/* pinned span = flood (≈1.25vh) + 11 cards × 0.32vh + a short rest */
+.notes { color: var(--ink); position: relative; z-index: 2; height: 617vh; margin-top: -200vh; pointer-events: none; }
+.notes__pin { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; pointer-events: none; }
+.notes__flood { position: absolute; inset: 0; background: var(--red); clip-path: circle(0 at 50% 50%); will-change: clip-path; }
+.notes__inner {
+  --r: 0; position: absolute; inset: 0;
+  opacity: var(--r); transform: scale(calc(0.88 + var(--r) * 0.12)); filter: blur(calc((1 - var(--r)) * 12px));
+  transform-origin: 50% 50%; will-change: opacity, transform, filter;
+}
+
+/* giant title as texture behind the wheel */
+.notes__ghost {
+  position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-38%);
+  font-family: var(--display); font-stretch: 125%; font-weight: 800; text-transform: uppercase;
+  font-size: 15.5vw; line-height: 0.82; letter-spacing: -0.04em; text-align: center;
+  color: rgba(7, 4, 4, 0.07); pointer-events: none; user-select: none; text-wrap: balance;
+}
+
+.notes__top { position: absolute; top: 96px; left: 0; right: 0; max-width: none; display: flex; justify-content: space-between; align-items: baseline; gap: 24px; }
+.notes__title { font-family: var(--display); font-stretch: 125%; font-weight: 800; text-transform: uppercase; font-size: 14px; letter-spacing: 0.02em; }
+.notes__cap { max-width: 300px; font-size: 13px; line-height: 1.4; color: var(--mute-p); text-align: right; }
+
+/* index on the left, trip on the right; the next one waits faded below */
+.notes__side { position: absolute; top: 22vh; bottom: 16vh; display: flex; flex-direction: column; gap: 10px; }
+.notes__side--l { left: var(--pad); align-items: flex-start; }
+.notes__side--r { right: var(--pad); align-items: flex-end; text-align: right; }
+.notes__big { font-family: var(--display); font-stretch: 125%; font-weight: 800; font-size: clamp(44px, 5.4vw, 92px); line-height: 0.85; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; animation: sideIn 0.6s var(--out); }
+.notes__small { font-size: 13px; font-weight: 500; color: var(--mute-p); animation: sideIn 0.6s var(--out) 0.05s both; }
+.notes__big--next { margin-top: auto; opacity: 0.16; }
+@keyframes sideIn { from { opacity: 0; transform: translateY(14px); } }
+.notes__big--next { animation-name: sideInNext; }
+@keyframes sideInNext { from { opacity: 0; transform: translateY(14px); } to { opacity: 0.16; } }
+
+.notes__quote { position: absolute; left: 50%; top: 21vh; width: min(760px, 58vw); transform: translateX(-50%); z-index: 3; pointer-events: none; animation: quoteIn 0.7s var(--out); }
+.notes__quote p { font-family: var(--display); font-stretch: 100%; font-weight: 600; font-size: clamp(26px, 3.1vw, 50px); line-height: 1.04; letter-spacing: -0.03em; text-wrap: balance; text-indent: -0.4em; }
+.notes__quote cite { display: block; margin-top: 18px; font-style: normal; font-size: 14px; font-weight: 500; letter-spacing: 0.02em; }
+.notes__quote cite span { color: var(--mute-p); }
+@keyframes quoteIn { from { opacity: 0; transform: translate(-50%, 16px); filter: blur(6px); } }
+
+/* the wheel: cards sit on a large circle below the screen; JS places them */
+.wheel { position: absolute; inset: 0; z-index: 2; touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none; }
+.wheel.is-drag { cursor: grabbing; }
+.wcard {
+  position: absolute; left: 0; top: 0; visibility: hidden; transform-origin: 50% 50%; will-change: transform;
+  display: flex; flex-direction: column; padding: 8px 8px 0; background: var(--paper); color: var(--ink);
+  box-shadow: 0 30px 50px -24px rgba(40, 4, 2, 0.55); -webkit-tap-highlight-color: transparent;
+}
+.wcard__sky { flex: 1; min-height: 0; background: var(--ink); overflow: hidden; }
+.wcard__sky svg { width: 100%; height: 100%; display: block; }
+.wcard__foot { display: flex; justify-content: space-between; align-items: center; height: 18%; padding: 0 2px; font-size: 12px; font-weight: 500; }
+.wcard__foot b { font-weight: 600; }
+.wcard__foot span { color: rgba(7, 4, 4, 0.55); }
+.sky__grid { stroke: rgba(246, 221, 214, 0.06); stroke-width: 0.4; }
+.sky__ring { fill: none; stroke: rgba(227, 67, 47, 0.3); stroke-dasharray: 1.5 3; stroke-width: 0.5; }
+.sky__line { fill: none; stroke: rgba(246, 221, 214, 0.55); stroke-width: 0.6; transition: stroke 0.5s; }
+.sky__star { fill: var(--paper); transition: fill 0.5s; }
+.wcard.is-on .sky__line { stroke: var(--red-hi); }
+.wcard.is-on .sky__star { fill: var(--red-hi); }
+.wcard:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+
+.notes__side--l { z-index: 4; }
+.notes__ctrl { display: flex; gap: 8px; margin-top: 22px; }
+.notes__ctrl button { width: 42px; height: 42px; border: 1px solid var(--line-p); border-radius: 50%; color: var(--ink); transition: background 0.3s, color 0.3s, opacity 0.3s; }
+.notes__ctrl button:hover:not(:disabled) { background: var(--ink); color: var(--paper); }
+.notes__ctrl button:disabled { opacity: 0.3; cursor: default; }
+.notes__hint { max-width: 150px; font-size: 12px; line-height: 1.4; color: var(--mute-p); }
+
+@media (max-width: 900px) {
+  .notes { margin-top: -120vh; }
+  .notes__cap { display: none; }
+  .notes__quote { width: min(560px, 62vw); }
+}
+@media (max-width: 760px) {
+  .notes__top { top: 84px; }
+  .notes__side { top: 118px; bottom: auto; gap: 6px; }
+  .notes__big { font-size: 40px; }
+  .notes__big--next { display: none; }
+  .notes__quote { top: 200px; width: calc(100% - 2 * var(--pad)); }
+  .notes__quote p { font-size: 25px; }
+  .notes__ghost { font-size: 22vw; transform: translateY(-20%); }
+  .notes__hint { display: none; }
+  .notes__ctrl { position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); margin: 0; }
+}

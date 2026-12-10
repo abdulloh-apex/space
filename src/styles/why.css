@@ -1,0 +1,41 @@
+.why { background: var(--red); color: var(--ink); position: relative; z-index: 1; }
+.why__statement { padding: 14vh var(--pad) 22vh; }
+.why__text {
+  max-width: 1240px;
+  font-family: var(--display); font-stretch: 100%; font-weight: 700;
+  font-size: clamp(34px, 5.6vw, 92px); line-height: 1.0; letter-spacing: -0.035em;
+}
+.why__text .w { color: color-mix(in srgb, var(--ink) calc(var(--o, 0) * 100%), var(--ghost-p)); transition: color 0.2s; }
+.why__chip {
+  display: inline-block; width: 1.5em; height: 0.82em; border-radius: 0.14em; vertical-align: -0.06em;
+  transform: scale(calc(0.4 + var(--o, 0) * 0.6)) rotate(calc((1 - var(--o, 0)) * -12deg));
+  transition: transform 0.4s var(--out); box-shadow: 0 6px 20px -6px rgba(6, 9, 15, 0.4);
+}
+.w--count .odo { letter-spacing: -0.02em; }
+
+.tun { position: relative; height: 460vh; }
+.tun__stage {
+  --k: 0;
+  position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden;
+  background: color-mix(in srgb, var(--ink) calc(var(--k) * 100%), var(--red));
+}
+/* frames come from nothing and leave into nothing: no hard crop at any edge */
+.tun__space {
+  position: absolute; inset: 0; perspective: 1000px; perspective-origin: 50% 50%;
+  -webkit-mask: radial-gradient(85% 75% at 50% 50%, #000 55%, transparent 100%);
+  mask: radial-gradient(85% 75% at 50% 50%, #000 55%, transparent 100%);
+}
+.tun__ph { position: absolute; left: 50%; top: 50%; border-radius: 3px; visibility: hidden; will-change: transform, opacity; box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.8); }
+.tun__ph .ph__cap { font-size: 12px; }
+.tun__text {
+  position: absolute; left: 50%; top: 50%; z-index: 200; transform: translate(-50%, -50%); width: min(500px, 84vw);
+  text-align: center; font-size: clamp(17px, 1.5vw, 21px); line-height: 1.45;
+  color: color-mix(in srgb, var(--mute-d) calc(var(--k) * 100%), var(--mute-p));
+  text-shadow: 0 0 30px rgba(7, 4, 4, calc(var(--k) * 0.9));
+}
+.tun__text::before { content: ''; position: absolute; inset: -60% -30%; z-index: -1; background: radial-gradient(closest-side, rgba(7, 4, 4, calc(var(--k) * 0.92)), transparent); }
+.tun__text b { font-weight: 600; color: color-mix(in srgb, var(--paper) calc(var(--k) * 100%), var(--ink)); }
+@media (max-width: 760px) {
+  .tun { height: 380vh; }
+  .tun__ph { width: 38vw !important; }
+}

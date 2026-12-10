@@ -1,0 +1,40 @@
+.hero { position: relative; height: 340vh; background: #050303; }
+.hero__pin { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; --p: 0; --flood: 0; }
+.bh, .bh canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.bh--static { background: radial-gradient(closest-side at 50% 42%, #000 22%, rgba(255, 106, 82, 0.9) 25%, rgba(227, 67, 47, 0.35) 34%, transparent 60%), #050303; }
+.bh--static canvas { display: none; }
+.hero__vignette { position: absolute; inset: 0; pointer-events: none; opacity: calc(1 - var(--p) * 4); background:
+  radial-gradient(50% 40% at 12% 92%, rgba(5, 3, 3, 0.85), transparent 75%),
+  radial-gradient(120% 90% at 50% 45%, transparent 55%, rgba(5, 3, 3, 0.75) 100%); }
+
+.hero__copy {
+  position: absolute; left: var(--pad); right: var(--pad); bottom: 7vh; z-index: 2; pointer-events: none;
+  opacity: calc(1 - var(--p) * 6); transform: translateY(calc(var(--p) * -120px)) scale(calc(1 + var(--p) * 0.3)); transform-origin: left bottom;
+}
+.hero__title {
+  font-family: var(--display); font-stretch: 125%; font-weight: 800; text-transform: uppercase;
+  font-size: clamp(40px, 5.6vw, 104px); line-height: 0.84; letter-spacing: -0.03em; color: var(--paper);
+}
+.mask { display: block; overflow: hidden; padding-bottom: 0.04em; }
+.mask > span { display: block; transform: translateY(105%); }
+.hero.is-ready .mask > span { transform: none; transition: transform 1.3s var(--out); }
+.hero.is-ready .mask:nth-child(2) > span { transition-delay: 0.1s; }
+.hero__body { margin-top: 22px; max-width: 400px; font-size: 16px; color: var(--mute-d); opacity: 0; transform: translateY(14px); }
+.hero.is-ready .hero__body { opacity: 1; transform: none; transition: opacity 1s 0.5s, transform 1.2s var(--out) 0.5s; }
+.hero.is-ready .hero__body { transition-delay: 0.65s; }
+
+.hero__scroll {
+  position: absolute; right: var(--pad); bottom: 7vh; z-index: 2; display: flex; align-items: center; gap: 12px;
+  font-size: 13px; color: var(--paper); opacity: 0; transition: opacity 1s 1s;
+}
+.hero.is-ready .hero__scroll { opacity: calc(1 - var(--p) * 8); transition: none; }
+.hero__scroll svg { width: 22px; height: 22px; fill: var(--red-hi); animation: bob 1.8s var(--ease) infinite; }
+@keyframes bob { 0%, 100% { transform: translateY(-3px); } 50% { transform: translateY(4px); } }
+
+/* last few percent: lock the colour to the next section's red */
+.hero__flood { position: absolute; inset: 0; z-index: 3; pointer-events: none; background: var(--red); opacity: var(--flood, 0); }
+
+@media (max-width: 760px) {
+  .hero__copy { bottom: 15vh; }
+  .hero__scroll { left: var(--pad); right: auto; bottom: 6vh; }
+}
