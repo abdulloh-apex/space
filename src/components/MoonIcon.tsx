@@ -1,0 +1,10 @@
+import { moonPhase, moonPath } from '../lib/moon'
+export default function MoonIcon({ date, size = 22 }: { date: Date; size?: number }) {
+  const p = moonPhase(date)
+  return (
+    <svg className="moon" width={size} height={size} viewBox="0 0 24 24" aria-hidden>
+      <circle cx="12" cy="12" r="10" className="moon__dark" />
+      <path d={moonPath(p)} className="moon__lit" />
+    </svg>
+  )
+}

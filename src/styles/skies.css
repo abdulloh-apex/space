@@ -1,0 +1,37 @@
+.skies { background: var(--ink); padding: 18vh 0 16vh; position: relative; overflow: hidden; }
+.skies::before { content: ''; position: absolute; left: 50%; top: 30%; width: 90vw; height: 60vw; transform: translateX(-50%); background: radial-gradient(closest-side, rgba(227, 67, 47, 0.08), transparent); pointer-events: none; }
+.skies__head { display: grid; gap: 28px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 56px 0 48px; }
+
+.sky { display: grid; grid-template-columns: 1.2fr 1fr; gap: 6vw; align-items: center; }
+.sky__stage { position: relative; aspect-ratio: 1.25; }
+.sky__img { position: absolute; left: 0; top: 0; width: 64%; height: 100%; border-radius: 6px; z-index: 2; box-shadow: 30px 0 60px -20px rgba(0, 0, 0, 0.8); animation: imgIn 0.8s var(--out); }
+@keyframes imgIn { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0 0 0 0); } }
+.sky__disk { position: absolute; left: 6%; top: 50%; width: 58%; aspect-ratio: 1; z-index: 1; transform: translate(0, -50%); transition: transform 1s var(--ease); }
+.sky.is-out .sky__disk { transform: translate(64%, -50%); }
+.disk { width: 100%; height: 100%; display: block; animation: spin 28s linear infinite; filter: drop-shadow(0 20px 40px rgba(0, 0, 0, 0.6)); }
+@keyframes spin { to { transform: rotate(360deg); } }
+.disk__groove { fill: none; stroke: rgba(236, 230, 216, 0.04); }
+.disk__ring { fill: none; stroke: rgba(227, 67, 47, 0.25); stroke-dasharray: 2 5; }
+.disk__line { fill: none; stroke: rgba(227, 67, 47, 0.55); stroke-width: 0.8; }
+.disk__star { fill: #f6ddd6; }
+.disk__label { fill: var(--red); }
+.disk__text { font-family: var(--sans); font-weight: 600; font-size: 8.4px; letter-spacing: 1.4px; fill: var(--ink); }
+
+.sky__info { transition: opacity 0.35s; }
+.sky:not(.is-out) .sky__info { opacity: 0.2; }
+.sky__coords { font-family: var(--mono); font-size: 12px; letter-spacing: 0.08em; color: var(--mute-d); }
+.sky__name { margin-top: 0; font-family: var(--display); font-stretch: 125%; font-weight: 800; text-transform: uppercase; font-size: clamp(36px, 4.4vw, 72px); line-height: 0.9; letter-spacing: -0.03em; }
+.sky__text { margin-top: 22px; max-width: 440px; color: var(--mute-d); }
+.sky__stats { display: grid; grid-template-columns: 1fr 1fr; margin-top: 34px; border-top: 1px solid var(--line-d); }
+.sky__stats div { padding: 16px 0; border-bottom: 1px solid var(--line-d); }
+.sky__stats div:nth-child(odd) { border-right: 1px solid var(--line-d); }
+.sky__stats div:nth-child(even) { padding-left: 20px; }
+.sky__stats dt { font-family: var(--mono); font-size: 12px; letter-spacing: 0.03em; color: var(--mute-d); }
+.sky__stats dd { margin-top: 8px; font-family: var(--display); font-stretch: 112%; font-weight: 600; font-size: 38px; }
+.sky__season { display: block; margin-top: 18px; font-family: var(--mono); font-size: 12px; letter-spacing: 0.02em; color: var(--mute-d); }
+
+@media (max-width: 900px) {
+  .sky { grid-template-columns: 1fr; gap: 48px; }
+  .sky__stage { aspect-ratio: 1.15; }
+}
