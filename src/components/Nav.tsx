@@ -1,6 +1,7 @@
 import { useState, type MouseEvent } from 'react'
 import { brand, nav } from '../content'
 import { scrollTo } from '../lib/lenis'
+import logo from '../assets/logo.png'
 
 export default function Nav() {
   const [open, setOpen] = useState(false)
@@ -9,7 +10,7 @@ export default function Nav() {
     <header className={`nav ${open ? 'is-open' : ''}`}>
       <div className="nav__bar">
         <a href="#top" className="nav__logo" onClick={(e) => go(e, '#top')}>
-          <LogoMark /> <span>{brand.name}</span>
+          <img src={logo} alt={brand.name} className="nav__logo-img" />
         </a>
         <nav className="nav__links">
           {nav.map((l) => <a key={l.href} href={l.href} onClick={(e) => go(e, l.href)}>{l.label}</a>)}
