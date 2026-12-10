@@ -15,20 +15,20 @@ export interface Sky {
 }
 export interface Step { n: string; title: string; ph: PhSpec; text: string }
 export interface Note { q: string; who: string; from: string; site: string; month: string; year: string }
-export interface Departure { start: string; end: string; site: string; seats: number; price: string }
+export interface Departure { start: string; end: string; site: string }
 
 export const brand = {
   name: 'Umbra',
   mark: '◐',
   email: 'night@umbra.example',
-  cta: 'Reserve a night',
+  cta: 'Back to the sky',
 }
 
 export const nav = [
   { label: 'Why', href: '#why' },
   { label: 'Skies', href: '#skies' },
   { label: 'The week', href: '#week' },
-  { label: 'Departures', href: '#departures' },
+  { label: 'Dark nights', href: '#departures' },
 ]
 
 export const loader = {
@@ -41,7 +41,7 @@ export const loader = {
 export const hero = {
   titleTop: 'See the',
   titleBottom: 'whole sky',
-  body: 'Field residencies in the last certified dark-sky reserves. Twelve guests, two astronomers, no streetlights for a hundred kilometres.',
+  body: 'A trip through the last truly dark skies on Earth. No streetlights for a hundred kilometres, just you and the stars.',
   scrollHint: 'Scroll to explore',
 }
 
@@ -163,20 +163,19 @@ export const notes: { title: string; hint: string; caption: string; list: Note[]
   ],
 }
 
-export const departures: { title: string; titleEm: string; rows: Departure[]; capacity: number } = {
-  title: 'Every departure',
+export const departures: { title: string; titleEm: string; rows: Departure[] } = {
+  title: 'Every dark night',
   titleEm: 'sits on a new moon',
   rows: [
-    { start: '2027-01-04', end: '2027-01-10', site: 'jasper', seats: 3, price: '€3,200' },
-    { start: '2027-02-03', end: '2027-02-09', site: 'jasper', seats: 7, price: '€3,200' },
-    { start: '2027-04-03', end: '2027-04-10', site: 'atacama', seats: 0, price: '€3,900' },
-    { start: '2027-05-03', end: '2027-05-10', site: 'namibrand', seats: 5, price: '€4,100' },
-    { start: '2027-06-01', end: '2027-06-07', site: 'aoraki', seats: 9, price: '€3,600' },
-    { start: '2027-07-01', end: '2027-07-08', site: 'atacama', seats: 2, price: '€3,900' },
-    { start: '2027-07-30', end: '2027-08-04', site: 'lapalma', seats: 10, price: '€2,800' },
-    { start: '2027-08-29', end: '2027-09-05', site: 'namibrand', seats: 6, price: '€4,100' },
+    { start: '2027-01-04', end: '2027-01-10', site: 'jasper' },
+    { start: '2027-02-03', end: '2027-02-09', site: 'jasper' },
+    { start: '2027-04-03', end: '2027-04-10', site: 'atacama' },
+    { start: '2027-05-03', end: '2027-05-10', site: 'namibrand' },
+    { start: '2027-06-01', end: '2027-06-07', site: 'aoraki' },
+    { start: '2027-07-01', end: '2027-07-08', site: 'atacama' },
+    { start: '2027-07-30', end: '2027-08-04', site: 'lapalma' },
+    { start: '2027-08-29', end: '2027-09-05', site: 'namibrand' },
   ],
-  capacity: 12,
 }
 
 export const closing: {

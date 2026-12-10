@@ -15,12 +15,10 @@ export default function Nav() {
         <nav className="nav__links">
           {nav.map((l) => <a key={l.href} href={l.href} onClick={(e) => go(e, l.href)}>{l.label}</a>)}
         </nav>
-        <a href="#departures" className="nav__cta" onClick={(e) => go(e, '#departures')}>{brand.cta}</a>
         <button className="nav__burger" aria-label="Menu" onClick={() => setOpen(!open)}><i /><i /></button>
       </div>
       <div className="nav__sheet">
         {nav.map((l) => <a key={l.href} href={l.href} onClick={(e) => go(e, l.href)}>{l.label}</a>)}
-        <a href="#departures" onClick={(e) => go(e, '#departures')}>{brand.cta}</a>
       </div>
     </header>
   )

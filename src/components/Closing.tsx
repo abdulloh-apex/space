@@ -28,7 +28,7 @@ export default function Closing() {
           <h2 className="closing__title">
             {closing.title.map((l) => <span key={l}>{l}</span>)}
           </h2>
-          <a href="#departures" className="btn" onClick={(e) => { e.preventDefault(); scrollTo('#departures') }}>{brand.cta} <span>→</span></a>
+          <a href="#top" className="btn" onClick={(e) => { e.preventDefault(); scrollTo('#top') }}>{brand.cta} <span>↑</span></a>
         </div>
       </div>
     </section>

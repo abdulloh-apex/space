@@ -3,7 +3,7 @@
 .deps__head .display--sm { max-width: 14ch; }
 .deps__list { border-bottom: 1px solid var(--line-d); }
 .deps__row {
-  display: grid; grid-template-columns: 1.5fr 1.4fr 0.7fr 0.6fr auto; align-items: center; gap: 24px;
+  display: grid; grid-template-columns: 1.5fr 1.4fr 0.7fr; align-items: center; gap: 24px;
   padding: clamp(26px, 3vw, 44px) var(--pad); border-top: 1px solid var(--line-d); position: relative;
   transition: background 0.35s, padding 0.5s var(--out);
 }
@@ -27,8 +27,7 @@
 .deps__preview.is-on .ph.is-on { opacity: 1; transform: none; }
 
 @media (max-width: 900px) {
-  .deps__row { grid-template-columns: 1fr auto; gap: 8px 16px; padding: 24px var(--pad); }
-  .deps__row--head, .deps__preview, .deps__moon, .deps__price { display: none; }
-  .deps__go { grid-row: 1 / span 2; grid-column: 2; align-self: center; padding: 12px 16px; }
+  .deps__row { grid-template-columns: 1fr; gap: 8px 16px; padding: 24px var(--pad); }
+  .deps__row--head, .deps__preview, .deps__moon { display: none; }
   .deps__row.is-hover { padding-left: var(--pad); }
 }
